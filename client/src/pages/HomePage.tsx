@@ -1,6 +1,6 @@
 import React from 'react';
 import { ArrowRight, CheckCircle, TrendingUp, Target, Search, BarChart, Sparkles, Zap, Shield, Users, Award, Clock } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { Link } from 'wouter';
 
 const HomePage = () => {
   const clientLogos = [
@@ -67,7 +67,7 @@ const HomePage = () => {
               
               <div className="flex flex-col sm:flex-row gap-4 animate-fade-in-up animation-delay-400">
                 <Link 
-                  to="/blueprint"
+                  href="/blueprint"
                   className="bg-blue-600 text-white px-8 py-4 rounded-lg font-semibold hover:bg-blue-700 hover:shadow-lg hover:scale-105 transition-all duration-300 flex items-center justify-center group transform hover:-translate-y-1"
                 >
                   Explore the 3-Layer Blueprint
@@ -75,7 +75,7 @@ const HomePage = () => {
                   <Sparkles className="ml-1 h-4 w-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                 </Link>
                 <Link 
-                  to="/case-studies"
+                  href="/case-studies"
                   className="border border-gray-300 text-gray-900 px-8 py-4 rounded-lg font-semibold hover:bg-gray-50 hover:border-blue-300 hover:shadow-md hover:scale-105 transition-all duration-300 text-center transform hover:-translate-y-1"
                 >
                   View Proof of Results

@@ -1,11 +1,11 @@
 import React, { useState, useEffect } from 'react'
-import { Link, useLocation } from 'react-router-dom'
+import { Link, useLocation } from 'wouter'
 import { Menu, X, Target } from 'lucide-react'
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
-  const location = useLocation()
+  const [location] = useLocation()
 
   useEffect(() => {
     const handleScroll = () => {
@@ -25,7 +25,7 @@ const Navbar = () => {
     { name: 'About Me', href: '/about' },
   ]
 
-  const isActive = (href: string) => location.pathname === href
+  const isActive = (href: string) => location === href
 
   return (
     <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
@@ -36,7 +36,7 @@ const Navbar = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16">
           {/* Logo */}
-          <Link to="/" className="flex items-center space-x-2 group">
+          <Link href="/" className="flex items-center space-x-2 group">
             <Target className="h-8 w-8 text-blue-600 group-hover:rotate-12 group-hover:scale-110 transition-transform duration-300" />
             <span className="text-xl font-bold text-gray-900">Strategic Architect</span>
           </Link>
@@ -46,7 +46,7 @@ const Navbar = () => {
             {navigation.map((item) => (
               <Link
                 key={item.name}
-                to={item.href}
+                href={item.href}
                 className={`text-sm font-medium transition-all duration-300 hover:scale-105 ${
                   isActive(item.href)
                     ? 'text-blue-600 border-b-2 border-blue-600 pb-1'
@@ -79,7 +79,7 @@ const Navbar = () => {
               {navigation.map((item) => (
                 <Link
                   key={item.name}
-                  to={item.href}
+                  href={item.href}
                   className={`block px-3 py-2 text-base font-medium rounded-md transition-all duration-300 hover:scale-105 ${
                     isActive(item.href)
                       ? 'text-blue-600 bg-blue-50'

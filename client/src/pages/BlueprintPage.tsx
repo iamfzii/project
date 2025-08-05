@@ -1,6 +1,6 @@
 import React from 'react';
 import { ArrowRight, Shield, Target, Sparkles, CheckCircle, Download, Mail } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { Link } from 'wouter';
 
 const BlueprintPage = () => {
   const diagnosticPillars = [
