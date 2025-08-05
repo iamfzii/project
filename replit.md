@@ -2,9 +2,9 @@
 
 ## Overview
 
-This is a full-stack web application built with React (client-side) and Express.js (server-side), designed for an SEO consulting business called "Strategic Architect of Modern Search". The application showcases a professional SEO consultant's services, methodology, and expertise in AI-powered search optimization including Google AI Overviews, Generative Engine Optimization (GEO), and Answer Engine Optimization (AEO).
+This is a full-stack web application built with Next.js (Server-Side Rendering) and Express.js (backend API), designed for an SEO consulting business called "Strategic Architect of Modern Search". The application showcases a professional SEO consultant's services, methodology, and expertise in AI-powered search optimization including Google AI Overviews, Generative Engine Optimization (GEO), and Answer Engine Optimization (AEO).
 
-The project demonstrates a modern web architecture with TypeScript, React routing, responsive design using Tailwind CSS, and a comprehensive SEO-focused content structure. The application appears to be transitioning between different routing systems (Wouter and potentially Next.js based on some file patterns).
+**Major Architecture Change (January 2025):** Successfully migrated from Client-Side Rendering (CSR) using React + Wouter to Server-Side Rendering (SSR) using Next.js App Router for dramatically improved SEO performance. This conversion maintains full functionality while providing superior search engine optimization benefits.
 
 ## User Preferences
 
@@ -13,13 +13,13 @@ Preferred communication style: Simple, everyday language.
 ## System Architecture
 
 ### Frontend Architecture
-- **Framework**: React 18 with TypeScript in strict mode - Client-Side Rendered (CSR)
-- **Routing**: Wouter for client-side routing (migrated from React Router)
+- **Framework**: Next.js 15 with App Router for Server-Side Rendering (SSR) and Static Site Generation (SSG)
+- **Routing**: Next.js App Router with file-based routing system replacing Wouter CSR routing
 - **Styling**: Tailwind CSS with shadcn/ui component library for consistent design system
-- **Component Structure**: Modular component architecture with separate pages, components, and UI elements
-- **Build Tool**: Vite for development and production builds with hot module replacement
-- **Performance**: Optimized with CSS animations, font loading strategies, and responsive design patterns
-- **SEO**: Comprehensive meta tags, Open Graph, Twitter Cards, JSON-LD structured data, robots.txt
+- **Component Structure**: Modular component architecture with app directory structure, separate pages and reusable components
+- **Build Tool**: Next.js built-in compiler and bundler with hot module replacement
+- **Performance**: Server-side rendering, automatic code splitting, image optimization, and responsive design patterns
+- **SEO**: Advanced SSR SEO with comprehensive meta tags, Open Graph, Twitter Cards, JSON-LD structured data, automatic sitemap and robots.txt generation
 
 ### Backend Architecture
 - **Framework**: Express.js with TypeScript for RESTful API development
@@ -44,10 +44,10 @@ Preferred communication style: Simple, everyday language.
 ## External Dependencies
 
 ### Core Framework Dependencies
-- **React Ecosystem**: React 18, React DOM for frontend rendering
-- **Server Framework**: Express.js for backend API server
+- **Next.js Ecosystem**: Next.js 15 with App Router for SSR/SSG, React 18 for component rendering
+- **Server Framework**: Express.js for backend API server (runs parallel to Next.js)
 - **Database**: Neon Database (serverless PostgreSQL) with Drizzle ORM
-- **Build Tools**: Vite for frontend bundling, esbuild for backend compilation
+- **Build Tools**: Next.js built-in compiler for frontend SSR, esbuild for backend compilation
 
 ### UI and Styling Libraries
 - **Design System**: shadcn/ui component library with Radix UI primitives
