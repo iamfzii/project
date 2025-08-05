@@ -91,60 +91,73 @@ const CaseStudiesPage = () => {
       {/* Case Studies */}
       <section className="py-16 bg-white">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="space-y-16">
+          <div className="space-y-12">
             {caseStudies.map((study, index) => (
-              <div key={study.id} className="bg-gray-50 rounded-2xl p-8 hover:shadow-lg transition-shadow">
+              <div key={study.id} className="bg-white rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 overflow-hidden">
                 {/* Header */}
-                <div className="mb-8">
-                  <div className="flex items-center space-x-4 mb-4">
-                    <div className="bg-blue-600 text-white px-3 py-1 rounded-full text-sm font-semibold">
+                <div className="bg-gradient-to-r from-blue-50 to-purple-50 p-6 lg:p-8">
+                  <div className="flex flex-wrap items-center gap-3 mb-4">
+                    <div className="bg-blue-600 text-white px-4 py-2 rounded-full text-sm font-semibold">
                       Case Study {study.id}
                     </div>
-                    <div className="text-gray-600 font-medium">{study.industry}</div>
-                    <div className="flex items-center text-gray-600">
+                    <div className="text-gray-700 font-medium bg-white px-3 py-1 rounded-full text-sm">
+                      {study.industry}
+                    </div>
+                    <div className="flex items-center text-gray-600 bg-white px-3 py-1 rounded-full text-sm">
                       <Clock className="h-4 w-4 mr-1" />
                       {study.timeline}
                     </div>
                   </div>
-                  <h2 className="text-2xl lg:text-3xl font-bold text-gray-900 mb-4">{study.title}</h2>
+                  <h2 className="text-2xl lg:text-3xl font-bold text-gray-900">{study.title}</h2>
                 </div>
 
-                {/* Challenge & Solution */}
-                <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
-                  <div>
-                    <h3 className="text-lg font-semibold text-red-600 mb-3">The Challenge</h3>
-                    <p className="text-gray-700">{study.challenge}</p>
+                <div className="p-6 lg:p-8">
+                  {/* Challenge & Solution */}
+                  <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8 mb-8">
+                    <div className="bg-red-50 border-l-4 border-red-500 p-6 rounded-lg">
+                      <h3 className="text-lg font-semibold text-red-700 mb-3 flex items-center">
+                        <span className="w-2 h-2 bg-red-500 rounded-full mr-2"></span>
+                        The Challenge
+                      </h3>
+                      <p className="text-gray-700 leading-relaxed">{study.challenge}</p>
+                    </div>
+                    <div className="bg-blue-50 border-l-4 border-blue-500 p-6 rounded-lg">
+                      <h3 className="text-lg font-semibold text-blue-700 mb-3 flex items-center">
+                        <span className="w-2 h-2 bg-blue-500 rounded-full mr-2"></span>
+                        The Solution
+                      </h3>
+                      <p className="text-gray-700 leading-relaxed">{study.solution}</p>
+                    </div>
                   </div>
-                  <div>
-                    <h3 className="text-lg font-semibold text-blue-600 mb-3">The Solution</h3>
-                    <p className="text-gray-700">{study.solution}</p>
-                  </div>
-                </div>
 
-                {/* Results Grid */}
-                <div className="mb-8">
-                  <h3 className="text-lg font-semibold text-gray-900 mb-4">Key Results</h3>
-                  <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-                    {study.results.map((result, idx) => (
-                      <div key={idx} className="bg-white rounded-lg p-4 text-center hover:shadow-md transition-shadow">
-                        <result.icon className="h-8 w-8 text-blue-600 mx-auto mb-2" />
-                        <div className="text-2xl font-bold text-gray-900 mb-1">{result.value}</div>
-                        <div className="text-sm text-gray-600">{result.metric}</div>
-                      </div>
-                    ))}
+                  {/* Results Grid */}
+                  <div className="mb-8">
+                    <h3 className="text-xl font-semibold text-gray-900 mb-6 text-center">Key Results</h3>
+                    <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-6">
+                      {study.results.map((result, idx) => (
+                        <div key={idx} className="bg-gradient-to-br from-gray-50 to-white border border-gray-200 rounded-xl p-4 lg:p-6 text-center hover:shadow-lg hover:scale-105 transition-all duration-300">
+                          <result.icon className="h-8 w-8 lg:h-10 lg:w-10 text-blue-600 mx-auto mb-3" />
+                          <div className="text-2xl lg:text-3xl font-bold text-gray-900 mb-2">{result.value}</div>
+                          <div className="text-sm lg:text-base text-gray-600 font-medium">{result.metric}</div>
+                        </div>
+                      ))}
+                    </div>
                   </div>
-                </div>
 
-                {/* Implementation Details */}
-                <div className="mb-6">
-                  <h3 className="text-lg font-semibold text-gray-900 mb-4">Implementation Highlights</h3>
-                  <div className="space-y-2">
-                    {study.details.map((detail, idx) => (
-                      <div key={idx} className="flex items-start">
-                        <CheckCircle className="h-5 w-5 text-green-600 mr-3 mt-0.5 flex-shrink-0" />
-                        <span className="text-gray-700">{detail}</span>
-                      </div>
-                    ))}
+                  {/* Implementation Details */}
+                  <div className="bg-green-50 border border-green-200 rounded-xl p-6">
+                    <h3 className="text-lg font-semibold text-green-800 mb-4 flex items-center">
+                      <span className="w-2 h-2 bg-green-500 rounded-full mr-2"></span>
+                      Implementation Highlights
+                    </h3>
+                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-3">
+                      {study.details.map((detail, idx) => (
+                        <div key={idx} className="flex items-start">
+                          <CheckCircle className="h-5 w-5 text-green-600 mr-3 mt-0.5 flex-shrink-0" />
+                          <span className="text-gray-700 text-sm lg:text-base leading-relaxed">{detail}</span>
+                        </div>
+                      ))}
+                    </div>
                   </div>
                 </div>
               </div>
