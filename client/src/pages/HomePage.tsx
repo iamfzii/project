@@ -1,6 +1,8 @@
 import React from 'react';
 import { ArrowRight, CheckCircle, TrendingUp, Target, Search, BarChart, Sparkles, Zap, Shield, Users, Award, Clock } from 'lucide-react';
 import { Link } from 'wouter';
+import { SEOHead } from '../components/SEOHead';
+import { JsonLd } from '../components/JsonLd';
 
 const HomePage = () => {
   const clientLogos = [
@@ -35,7 +37,16 @@ const HomePage = () => {
   ];
 
   return (
-    <div className="min-h-screen">
+    <>
+      <SEOHead
+        title="Strategic Architect of Modern Search - AI Overview & GEO Expert | Muhammad Babar"
+        description="Expert SEO strategist specializing in AI Overview optimization, Generative Engine Optimization (GEO), and the 3-Layer Authority Framework. Helping businesses dominate AI-powered search results."
+        keywords="SEO expert, AI Overview optimization, Generative Engine Optimization, GEO, Answer Engine Optimization, AEO, modern search, AI search optimization, Muhammad Babar"
+        canonicalUrl="https://strategic-architect-seo.com"
+        ogImage="https://strategic-architect-seo.com/og-image.jpg"
+      />
+      <JsonLd />
+      <div className="min-h-screen">
       {/* Hero Section */}
       <section className="py-20 lg:py-28 bg-gradient-to-b from-gray-50 to-white relative overflow-hidden">
         {/* Animated Background Elements */}
@@ -288,7 +299,8 @@ const HomePage = () => {
           </p>
         </div>
       </section>
-    </div>
+      </div>
+    </>
   );
 };
 
